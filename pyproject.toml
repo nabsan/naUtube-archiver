@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "nautube-archiver"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["PyYAML==6.0.3"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0", "hatchling==1.33.0"]
+live = ["google-auth[requests]>=2,<3"]
+
+[tool.hatch.build]
+ignore-vcs = true
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "pyproject.toml",
+    ".gitignore",
+    "AGENTS.md",
+    "HARNESS_GUIDE.md",
+    "README.md",
+    "README_JP.md",
+    "docs/design.md",
+    "docs/decisions.md",
+    "docs/implementation-plan.md",
+    "docs/operations.md",
+    "scripts/run.ps1",
+    "scripts/register_task.ps1",
+    "tests/unit/test_cli_status_p1.py",
+    "tests/unit/test_config.py",
+    "tests/unit/test_fake_youtube.py",
+    "tests/unit/test_live_api_mock.py",
+    "tests/unit/test_live_froot_gate.py",
+    "tests/unit/test_live_done_collision.py",
+    "tests/unit/test_fileops.py",
+    "tests/unit/test_hash.py",
+    "tests/unit/test_metadata_p2.py",
+    "tests/unit/test_p2p3_api_playlist.py",
+    "tests/unit/test_p4p5_ops.py",
+    "tests/unit/test_p6p7_gate.py",
+    "tests/unit/test_p8p9_audit_recovery.py",
+    "tests/unit/test_ignore.py",
+    "tests/unit/test_repository.py",
+    "tests/unit/test_scanner.py",
+    "tests/unit/test_workflow_p1.py",
+    "tests/integration/test_cli.py",
+    "tests/integration/test_packaging.py",
+    "config_examples/config.yaml",
+    "config_examples/categories.yaml",
+    "src/nautube_archiver/__init__.py",
+    "src/nautube_archiver/__main__.py",
+    "src/nautube_archiver/auth.py",
+    "src/nautube_archiver/cli.py",
+    "src/nautube_archiver/config.py",
+    "src/nautube_archiver/fileops.py",
+    "src/nautube_archiver/logging_setup.py",
+    "src/nautube_archiver/metadata.py",
+    "src/nautube_archiver/repository.py",
+    "src/nautube_archiver/resumable.py",
+    "src/nautube_archiver/scanner.py",
+    "src/nautube_archiver/workflow.py",
+    "src/nautube_archiver/youtube.py",
+]
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "src/nautube_archiver/__init__.py",
+    "src/nautube_archiver/__main__.py",
+    "src/nautube_archiver/auth.py",
+    "src/nautube_archiver/cli.py",
+    "src/nautube_archiver/config.py",
+    "src/nautube_archiver/fileops.py",
+    "src/nautube_archiver/logging_setup.py",
+    "src/nautube_archiver/metadata.py",
+    "src/nautube_archiver/repository.py",
+    "src/nautube_archiver/resumable.py",
+    "src/nautube_archiver/scanner.py",
+    "src/nautube_archiver/workflow.py",
+    "src/nautube_archiver/youtube.py",
+]
+sources = ["src"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"config_examples/config.yaml" = "nautube_archiver/config_examples/config.yaml"
+"config_examples/categories.yaml" = "nautube_archiver/config_examples/categories.yaml"

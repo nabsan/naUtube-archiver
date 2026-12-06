@@ -1,0 +1,31 @@
+youtube:
+  channel_id: null # 必須。UC... をユーザーが確認して設定
+  account_label: main
+  privacy_status: private
+  made_for_kids: null # ユーザーが内容に応じて指定。未設定時は実アップロード不可
+source:
+  recursive: true
+  extensions: [.mp4, .mov, .avi, .m4v, .mts, .m2ts, .mkv, .wmv, .mpg, .mpeg, .3gp]
+  stable_seconds: 120
+upload:
+  parallelism: 1
+  max_uploads_per_day: null
+  interval_seconds: 30
+  max_retries: 3
+  chunk_mib: 8
+  limit_cooldown_hours: 24
+  processing_poll_seconds: 60
+  processing_wait_minutes: 30
+metadata:
+  default_category: dance
+  auto_year_tags: true
+  auto_season_tags: true
+  auto_year_playlist: true
+  use_ffprobe: true
+playlist:
+  auto_create: true
+  privacy_status: private
+  max_per_video: 3
+logging:
+  level: INFO
+  retention_days: 365

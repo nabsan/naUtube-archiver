@@ -1,0 +1,19 @@
+categories:
+  dance:
+    tags: [dance, ダンス]
+    hashtags: [dance, ダンス]
+    playlists: [ダンス]
+  家族日常:
+    tags: [家族日常, family]
+    hashtags: [家族日常]
+    playlists: [家族の思い出]
+  お誕生日会:
+    tags: [お誕生日会, birthday]
+    hashtags: [お誕生日会]
+    playlists: [お誕生日会, 家族の思い出]
+  旅行:
+    tags: [旅行]
+    hashtags: [旅行]
+    playlists: [旅行]
+  未分類:
+    playlists: [未分類]

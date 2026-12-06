@@ -1,0 +1,7 @@
+# Project rules
+
+The chat is the Supervisor. Delegated contracts use TaskContract.role values of worker or reviewer. Follow the [project Harness guide](HARNESS_GUIDE.md), [design](docs/design.md) and [phase plan](docs/implementation-plan.md). Read the upper S:/tools/codex/AGENTS.md, the common Harness guide and usage, and the README localization rule referenced in the project guide.
+
+Use complete contracts, at most three attempts per TaskID including failures, and no automatic retries. A fatal helper event, nonzero exit, FAILED or BLOCKED stops automatic integration. VERIFYING awaits independent Supervisor review and acceptance. RETRY_REQUIRED requires diagnosis; do not erase or relabel the failed run. Keep recovered editing-command failures and red-before-green test failures in the original run and evidence. They never pass automatically. Supervisor may explicitly accept the artifacts only after documenting the diagnosis and resolution, independently passing final checks and obtaining positive review. Unresolved fatal execution errors, failed final checks or unmet criteria prohibit promotion. Preserve existing changes and restrict writes to the assigned staging paths and synthetic fixtures. Workers and Reviewers never invoke the Harness or delegate.
+
+Preserve the design bytes and keep both READMEs aligned. Keep operational roots outside Git and credentials, media and state local. Google auth, live API calls, production writes and task registration require explicit user approval. Video and playlist privacy are fixed to private.
